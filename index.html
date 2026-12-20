@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101510">
+<title>index · KIT + REAL.ATOM</title>
+<style>
+:root{color-scheme:dark;--bg:#101510;--panel:#181f19;--panel2:#20291f;--line:#344031;--text:#f1f4ec;--muted:#a7b09f;--accent:#c5f36b;--red:#ff8a80;--unk:#ffd479}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,sans-serif}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{width:min(1200px,calc(100% - 28px));margin:auto}
+header{position:sticky;top:0;z-index:3;background:#101510ee;border-bottom:1px solid var(--line);padding:12px 0}
+.head,.toolbar,.card-head,.actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:.12em}.brand span,.accent{color:var(--accent)}
+.muted{color:var(--muted);font-size:.8rem}
+button,.field,select{min-height:40px;border:1px solid var(--line);border-radius:9px;background:var(--panel2);padding:8px 11px}
+button:hover{border-color:var(--accent)}button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--accent);border-color:var(--accent);color:#18200f;font-weight:700}
+main{padding:26px 0 50px;display:grid;gap:14px}
+@media(min-width:900px){main{grid-template-columns:1.1fr .9fr}}
+.box{border:1px solid var(--line);border-radius:13px;background:var(--panel);padding:14px;margin-bottom:12px}
+h1{font-size:clamp(1.8rem,5vw,3rem);line-height:1.05;margin:5px 0}
+h2{font-size:.85rem;letter-spacing:.08em;color:var(--accent);margin:0 0 12px}
+.toolbar{margin:15px 0}.field{flex:1;min-width:150px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:9px}
+.skill{border:1px solid var(--line);border-radius:10px;padding:12px;background:#121712}
+.skill h3{margin:8px 0 3px;font-size:1rem}.skill p{margin:0;color:var(--muted);font-size:.82rem;min-height:2.3em}
+.tag{color:var(--accent);font-size:.72rem}
+.level{display:flex;justify-content:space-between;margin-top:10px;color:var(--muted);font-size:.76rem}
+.level b{color:var(--accent)}
+.track{height:6px;background:#303930;border-radius:9px;overflow:hidden;margin:5px 0 9px}
+.bar{height:100%;background:linear-gradient(90deg,#7cfc00,var(--accent))}
+.skill-actions{display:flex;gap:5px}.skill-actions button{flex:1;padding:6px;font-size:.76rem}
+.canvas-wrap{height:300px;background:#090c09;border-radius:9px;overflow:hidden}
+canvas{display:block;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:9px}
+.stat{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:.65rem}.stat b{color:var(--accent);font-size:1.1rem}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.link{border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;color:var(--muted);font-size:.75rem}
+.link.done{border-color:var(--accent);color:var(--accent)}
+.link.fail{border-color:var(--red);color:var(--red)}
+.link.unknown{border-color:var(--unk);color:var(--unk)}
+.formula,.pair{font-size:.76rem;color:var(--muted);line-height:1.7}
+.pair{padding:7px;border-bottom:1px solid #ffffff18}
+.pair b{color:var(--text)}
+.kit-out{margin-top:9px;font:12px/1.5 monospace;color:var(--muted);white-space:pre-wrap;background:#0d110d;border:1px solid var(--line);border-radius:8px;padding:9px;min-height:2.4em}
+dialog{width:min(470px,calc(100% - 24px));border:1px solid var(--line);border-radius:13px;background:var(--panel);color:var(--text)}
+dialog::backdrop{background:#000b}form{padding:18px}
+form h2{margin:0 0 12px}label{display:grid;gap:5px;color:var(--muted);font-size:.82rem;margin:10px 0}
+label input,label select,textarea{width:100%;padding:9px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+textarea{min-height:70px;resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:14px}
+footer{padding:12px 0 24px;color:var(--muted);font-size:.75rem}
+@media(max-width:480px){.chain{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:1fr 1fr 1fr}}
+</style>
+</head>
+<body>
+<header><div class="wrap head">
+  <div><div class="brand">KIT<span>.</span> × REAL.ATOM</div><div class="muted">3 → 9 → 81 → 243 · PRÜFEN → AUSFÜHREN</div></div>
+  <span class="muted" id="saveStatus" aria-live="polite">Lokal gespeichert</span>
+</div></header>
+
+<main class="wrap">
+<section>
+  <div class="box">
+    <div class="muted">PERSÖNLICHES PROFIL</div>
+    <h1>Kompetenzen<br>verwalten.</h1>
+    <div class="muted">Level beeinflussen das Modell. Die Rechnung bleibt sichtbar.</div>
+  </div>
+
+  <div class="box">
+    <h2>SKILL-MATRIX</h2>
+    <div class="toolbar">
+      <input class="field" id="search" type="search" placeholder="Kompetenzen suchen…" aria-label="Kompetenzen suchen">
+      <select id="sort" aria-label="Sortierung"><option value="name">Name A–Z</option><option value="level">Level hoch zuerst</option></select>
+      <button class="primary" id="add">+ Kompetenz</button>
+    </div>
+    <p class="muted" id="count" aria-live="polite"></p>
+    <div class="grid" id="skills"></div>
+    <p class="muted" id="empty" hidden>Keine passenden Kompetenzen gefunden.</p>
+  </div>
+</section>
+
+<aside>
+  <div class="box">
+    <h2>REAL.ATOM · KOOP-MODELL</h2>
+    <div class="canvas-wrap"><canvas id="canvas" aria-label="Visualisierung der Modellmassen und Koop-Verbindungen"></canvas></div>
+    <div class="stats">
+      <div class="stat"><small>KOOP-SUMME</small><b id="koop">0.000</b></div>
+      <div class="stat"><small>AKTIVE PAARE</small><b id="active">0/6</b></div>
+      <div class="stat"><small>SKILLS</small><b id="total">0</b></div>
+    </div>
+  </div>
+
+  <div class="box">
+    <h2>3 → 9 → 81 → 243 · KIT-KETTE</h2>
+    <p class="muted">Manuell starten. Ein Glied zählt nur, wenn <code>KIT.run</code> es als PASS meldet. UNKNOWN blockiert nie.</p>
+    <div class="chain" id="chain"></div>
+    <button id="advance" style="width:100%;margin-top:9px">NÄCHSTES GLIED PRÜFEN</button>
+    <div class="kit-out" id="kitOut" aria-live="polite">Noch kein Glied geprüft.</div>
+  </div>
+
+  <div class="box">
+    <h2>BERECHNUNG</h2>
+    <div class="formula" id="formula"></div>
+  </div>
+  <div class="box">
+    <h2>PAARWERTE</h2>
+    <div id="pairs"></div>
+  </div>
+</aside>
+</main>
+
+<footer class="wrap">Lokale Speicherung im Browser. Modellwerte sind Visualisierung, keine Messung realer Hardware.</footer>
+
+<dialog id="editor"><form id="form">
+  <h2 id="dialogTitle">Kompetenz hinzufügen</h2>
+  <input id="id" type="hidden">
+  <label>Name *<input id="name" maxlength="70" required></label>
+  <label>Kategorie<input id="category" maxlength="40" list="categoryOptions"><datalist id="categoryOptions"></datalist></label>
+  <label>Skill-Level<select id="level"></select></label>
+  <label>Beschreibung<textarea id="description" maxlength="240"></textarea></label>
+  <div class="dialog-actions"><button type="button" id="cancel">Abbrechen</button><button class="primary">Speichern</button></div>
+</form></dialog>
+
+<script>
+(()=>{"use strict";
+/* =========================================================================
+   KIT · einzige Prüfinstanz
+   -------------------------------------------------------------------------
+   Regel: KIT.run(name, condition) -> {verdict, name, detail}
+     verdict ∈ "PASS" | "FAIL" | "UNKNOWN"
+   - UNKNOWN wird NIEMALS zu FAIL hochgestuft.
+   - Nur PASS lässt ein Glied der Kette voranschreiten.
+   - FAIL blockiert. UNKNOWN hält offen (blockiert NICHT).
+   ========================================================================= */
+const KIT = (() => {
+  const log = [];
+  function run(name, condition) {
+    let verdict, detail;
+    try {
+      const v = typeof condition === "function" ? condition() : condition;
+      if (v === true)        { verdict = "PASS";    detail = "Bedingung erfüllt"; }
+      else if (v === false)  { verdict = "FAIL";    detail = "Bedingung nicht erfüllt"; }
+      else                   { verdict = "UNKNOWN"; detail = "Ergebnis unbestimmt: " + String(v); }
+    } catch (e) {
+      // Ausnahme = fehlende Information, NICHT Widerlegung → UNKNOWN
+      verdict = "UNKNOWN"; detail = "Ausnahme: " + (e && e.message ? e.message : String(e));
+    }
+    const rec = { name, verdict, detail, ts: Date.now() };
+    log.push(rec);
+    return rec;
+  }
+  return { run, log: () => log.slice(), clear: () => (log.length = 0) };
+})();
+/* ⟦SLOT: echter KIT⟧  — hier später den vollständigen KIT einsetzen.
+   Vertrag muss erhalten bleiben: run(name, cond) -> {verdict,name,detail}. */
+globalThis.KIT = KIT;
+
+/* =========================================================================
+   DATEN · Skill-Matrix
+   ========================================================================= */
+const KEY="kompetenzbereich.v1",NEW_KEY="real.atom.skill.v1";
+const LEVELS=["1 · Einstieg","2 · Grundlagen","3 · Basis","4 · Aufbau","5 · Selbstständig","6 · Fortgeschritten","7 · Erfahren","8 · Kompetent","9 · Sehr erfahren","10 · Experte"];
+const OLD={"Grundkenntnisse":2,"Fortgeschritten":6,"Erfahren":8,"Experte":10};
+const $=s=>document.querySelector(s), canvas=$("#canvas"),ctx=canvas.getContext("2d");
+const seed=[
+ {name:"Webentwicklung",category:"Technik",level:6,description:"Responsive Webseiten planen und umsetzen."},
+ {name:"Visuelles Design",category:"Kreativ",level:7,description:"Klare Benutzeroberflächen gestalten."},
+ {name:"Kommunikation",category:"Zusammenarbeit",level:7,description:"Informationen verständlich vermitteln."}
+];
+function id(){return globalThis.crypto?.randomUUID?.()||"skill-"+Date.now()+"-"+Math.random().toString(36).slice(2)}
+function normalize(s){let n=Number(s.level);if(!Number.isFinite(n))n=OLD[s.level]||1;return{id:String(s.id||id()),name:String(s.name||"Unbenannte Kompetenz"),category:String(s.category||"Allgemein"),level:Math.max(1,Math.min(10,Math.round(n))),description:String(s.description||"")}}
+function load(){
+ try{let x=JSON.parse(localStorage.getItem(NEW_KEY));if(!Array.isArray(x))x=JSON.parse(localStorage.getItem(KEY));
+  if(Array.isArray(x))return x.map(normalize);
+ }catch{}
+ return seed.map(s=>normalize({...s,id:id()}));
+}
+let skills=load(),stage=0,threshold=.45,time=0,last=performance.now();
+const units=["TECHNIK","KREATIV","KOOP","ALLGEMEIN"];
+const colors=["#c5f36b","#70dfff","#ffb86b","#d8a6ff"];
+const pairsCompat=[[.92,.88,.95],[.76,.82],[.91]];
+$("#level").innerHTML=LEVELS.map((s,i)=>`<option value="${i+1}">${s}</option>`).join("");
+
+function save(){try{localStorage.setItem(NEW_KEY,JSON.stringify(skills));localStorage.setItem(KEY,JSON.stringify(skills));$("#saveStatus").textContent="Lokal gespeichert"}catch{$("#saveStatus").textContent="Speichern nicht möglich"}}
+function esc(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function render(){
+ const cats=[...new Set(skills.map(s=>s.category))].sort((a,b)=>a.localeCompare(b,"de"));
+ const selected=$("#categoryFilter")?.value||"";
+ $("#categoryOptions").innerHTML=cats.map(c=>`<option value="${esc(c)}"></option>`).join("");
+ let list=skills.filter(s=>(s.name+" "+s.category+" "+s.description+" "+LEVELS[s.level-1]).toLocaleLowerCase("de").includes($("#search").value.trim().toLocaleLowerCase("de")));
+ list.sort($("#sort").value==="level"?(a,b)=>b.level-a.level||a.name.localeCompare(b.name,"de"):(a,b)=>a.name.localeCompare(b.name,"de"));
+ $("#skills").innerHTML=list.map(s=>`<article class="skill">
+ <div class="card-head"><span class="tag">${esc(s.category)}</span><div class="actions">
+ <button data-edit="${esc(s.id)}" aria-label="Bearbeiten">✎</button><button data-delete="${esc(s.id)}" aria-label="Löschen">×</button></div></div>
+ <h3>${esc(s.name)}</h3><p>${esc(s.description||"Keine Beschreibung.")}</p>
+ <div class="level"><span>${esc(LEVELS[s.level-1])}</span><b>${s.level}/10</b></div><div class="track"><div class="bar" style="width:${s.level*10}%"></div></div>
+ <div class="skill-actions"><button data-down="${esc(s.id)}" ${s.level<=1?"disabled":""}>− Level</button><button data-up="${esc(s.id)}" ${s.level>=10?"disabled":""}>+ Level</button></div>
+ </article>`).join("");
+ $("#count").textContent=`${list.length} von ${skills.length} Kompetenzen`;
+ $("#empty").hidden=!!list.length;$("#total").textContent=skills.length;
+ updateCategories(cats,selected);draw();
+}
+function updateCategories(cats,selected){
+ let el=$("#categoryFilter");
+ if(!el)return;
+ el.innerHTML='<option value="">Alle Kategorien</option>'+cats.map(c=>`<option value="${esc(c)}"></option>`).join("");
+ if(cats.includes(selected))el.value=selected;
+}
+function edit(s){
+ $("#form").reset();$("#id").value=s?.id||"";$("#name").value=s?.name||"";
+ $("#category").value=s?.category||"";$("#level").value=s?.level||1;$("#description").value=s?.description||"";
+ $("#dialogTitle").textContent=s?"Kompetenz bearbeiten":"Kompetenz hinzufügen";$("#editor").showModal();$("#name").focus();
+}
+$("#add").onclick=()=>edit();$("#cancel").onclick=()=>$("#editor").close();
+$("#form").onsubmit=e=>{
+ e.preventDefault();const key=$("#id").value,old=skills.find(s=>s.id===key);
+ const item=normalize({id:key||id(),name:$("#name").value.trim(),category:$("#category").value.trim()||"Allgemein",level:$("#level").value,description:$("#description").value.trim()});
+ const i=skills.findIndex(s=>s.id===key);if(i<0)skills.push(item);else skills[i]=item;
+ save();render();$("#editor").close();
+};
+$("#skills").onclick=e=>{
+ const b=e.target.closest("button");if(!b)return;
+ const s=skills.find(x=>x.id===b.dataset.edit||x.id===b.dataset.delete||x.id===b.dataset.up||x.id===b.dataset.down);if(!s)return;
+ if(b.dataset.edit){edit(s);return}
+ if(b.dataset.delete){if(!confirm(`„${s.name}“ löschen?`))return;skills=skills.filter(x=>x.id!==s.id)}
+ else s.level=Math.max(1,Math.min(10,s.level+(b.dataset.up?1:-1)));
+ save();render();
+};
+$("#search").oninput=render;$("#sort").onchange=render;
+
+/* =========================================================================
+   REAL.ATOM · Koop-Modell
+   ========================================================================= */
+function model(){
+ const w=canvas.clientWidth||500,h=canvas.clientHeight||300,cx=w/2,cy=h/2;
+ const bodies=units.map((unit,i)=>{
+  const related=skills.filter(s=>s.category.toLocaleLowerCase("de")===unit.toLocaleLowerCase("de"));
+  const selected=related.length?related:(skills[i]?[skills[i]]:[]);
+  const mass=selected.length?selected.reduce((sum,s)=>sum+s.level,0)/selected.length:0;
+  const angle=time*.12+i*Math.PI/2,r=Math.min(w,h)*.31;
+  return{unit,mass,x:cx+Math.cos(angle)*r,y:cy+Math.sin(angle)*r,color:colors[i]};
+ });
+ const ps=[];
+ for(let i=0;i<4;i++)for(let j=i+1;j<4;j++){
+  const a=bodies[i],b=bodies[j],dist=Math.max(30,Math.hypot(a.x-b.x,a.y-b.y));
+  const compat=pairsCompat[i][j-i-1]??.8;
+  const value=a.mass*b.mass*compat/(dist*dist)*100;
+  ps.push({a,b,dist,compat,value,active:value>threshold});
+ }
+ return{w,h,cx,cy,bodies,ps};
+}
+function draw(){
+ const m=model(),{w,h,cx,cy}=m;ctx.clearRect(0,0,w,h);ctx.fillStyle="#090c09";ctx.fillRect(0,0,w,h);
+ for(const p of m.ps)if(p.active){ctx.strokeStyle="#c5f36b99";ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(p.a.x,p.a.y);ctx.lineTo(p.b.x,p.b.y);ctx.stroke()}
+ ctx.fillStyle="#c5f36b";ctx.textAlign="center";ctx.font="bold 13px monospace";ctx.fillText("PQ",cx,cy);
+ for(const b of m.bodies){ctx.beginPath();ctx.fillStyle="#111";ctx.strokeStyle=b.color;ctx.lineWidth=2;ctx.arc(b.x,b.y,12+b.mass,0,Math.PI*2);ctx.fill();ctx.stroke();ctx.fillStyle=b.color;ctx.font="10px monospace";ctx.fillText(b.unit,b.x,b.y-21);ctx.fillStyle="#eee";ctx.fillText("M "+b.mass.toFixed(1),b.x,b.y+25)}
+ const active=m.ps.filter(p=>p.active),sum=active.reduce((n,p)=>n+p.value,0);
+ $("#koop").textContent=sum.toFixed(3);$("#active").textContent=`${active.length}/${m.ps.length}`;
+ $("#formula").innerHTML=`Masse: Mittelwert der Skill-Level je Kategorie (oder markiertem Ersatz-Skill).<br>Gravitation = Masse A × Masse B × Kompatibilität ÷ Distanz² × 100.<br>Aktiv, wenn Gravitation &gt; ${threshold.toFixed(2)}.<br><b>KOOP = Summe aktiver Paarwerte = ${sum.toFixed(3)}</b>.`;
+ $("#pairs").innerHTML=m.ps.map(p=>`<div class="pair"><b>${p.a.unit} ↔ ${p.b.unit}</b> · ${(p.compat*100).toFixed(0)}%<br>Distanz ${p.dist.toFixed(1)} · Wert ${p.value.toFixed(4)} · ${p.active?"AKTIV":"inaktiv"}</div>`).join("");
+}
+
+/* =========================================================================
+   KIT-KETTE · 3 → 9 → 81 → 243
+   Jedes Glied liefert eine Bedingung an KIT.run. Nur PASS schaltet weiter.
+   UNKNOWN wird als „offen" angezeigt und blockiert NICHT.
+   ========================================================================= */
+const CHAIN=[
+ {label:"BOOT · 3",   depth:3,   cond:()=>skills.length>0},
+ {label:"ID · 9",     depth:9,   cond:()=>skills.length>0&&skills.every(s=>s.name.trim()&&s.level>=1&&s.level<=10)},
+ {label:"HBT · 81",   depth:81,  cond:()=>skills.length>=2&&new Set(skills.map(s=>s.category)).size>=2},
+ {label:"PULSE · 243",depth:243, cond:()=>skills.length>=3&&new Set(skills.map(s=>s.category)).size>=3}
+];
+let chainState=CHAIN.map(()=>null); // null | "PASS" | "FAIL" | "UNKNOWN"
+
+function drawChain(){
+ $("#chain").innerHTML=CHAIN.map((c,i)=>{
+  const v=chainState[i];
+  const cls=v==="PASS"?"done":v==="FAIL"?"fail":v==="UNKNOWN"?"unknown":"";
+  const mark=v==="PASS"?"✓ ":v==="FAIL"?"✕ ":v==="UNKNOWN"?"? ":"";
+  return `<div class="link ${cls}">${mark}${c.label}</div>`;
+ }).join("");
+}
+$("#advance").onclick=()=>{
+ // erstes noch nicht PASS-Glied prüfen
+ let idx=chainState.findIndex(v=>v!=="PASS");
+ if(idx<0){$("#kitOut").textContent="Alle vier Glieder sind PASS. Kette vollständig (3 → 9 → 81 → 243).";return}
+ const c=CHAIN[idx];
+ const rec=KIT.run(c.label,c.cond);
+ chainState[idx]=rec.verdict;
+ drawChain();
+ const tail=rec.verdict==="PASS"   ? `Tiefe ${c.depth} freigeschaltet.`
+           : rec.verdict==="FAIL"   ? `Blockiert. Bedingung nicht erfüllt.`
+           :                          `Offen (UNKNOWN). Kein Blocker — Bedingung bleibt unbestimmt.`;
+ $("#kitOut").textContent=`${rec.verdict} · ${rec.name}\n${rec.detail}\n${tail}`;
+};
+
+/* =========================================================================
+   BOOT
+   ========================================================================= */
+function resize(){const r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);canvas.width=Math.max(1,Math.round(r.width*d));canvas.height=Math.max(1,Math.round(r.height*d));ctx.setTransform(d,0,0,d,0,0);draw()}
+addEventListener("resize",resize);
+(function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;time+=dt;draw();requestAnimationFrame(frame)})(last);
+render();drawChain();resize();
+})();
+</script>
+</body>
+</html>
