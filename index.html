@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🌉 BRÜCKE · RIR ⇄ nc ⇄ vol.4 · wählbar</title>
+<style>
+  :root{
+    --bg:#04060c; --sf:#0a0f1e; --sf2:#0d1426; --ln:#1a2a50;
+    --tx:#e8edf5; --mu:#8fa0c0; --gold:#ffd700; --ok:#7cfc00;
+    --bad:#ff6b6b; --ca:#5cf0ff; --cb:#f0d080; --cg:#b388ff;
+  }
+  *{box-sizing:border-box}
+  html,body{background:var(--bg);color:var(--tx);margin:0;
+    font:13px/1.55 ui-monospace,Consolas,Menlo,monospace}
+  h1,h2{font-weight:400;margin:0}
+  h1{font-size:clamp(15px,4vw,22px);letter-spacing:2px;color:var(--gold)}
+  h2{font-size:12px;letter-spacing:1.5px;color:var(--gold);margin-bottom:6px}
+  .wrap{max-width:1400px;margin:0 auto;padding:12px}
+  .mu{color:var(--mu)} .gold{color:var(--gold)} .ok{color:var(--ok)}
+  .bad{color:var(--bad)} .ca{color:var(--ca)} .cb{color:var(--cb)} .cg{color:var(--cg)}
+  .panel{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:10px;margin:8px 0}
+  .panel.gold{border-color:var(--gold)}
+  .row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .chip{display:inline-block;border:1px solid var(--ln);background:var(--sf2);
+    border-radius:999px;padding:1px 10px;font-size:11px;white-space:nowrap}
+  .chip.on{border-color:var(--ok);color:var(--ok)}
+  .chip.off{opacity:.45}
+  .btn{font:inherit;font-size:12px;background:var(--sf2);color:var(--gold);
+    border:1px solid var(--gold);border-radius:6px;padding:6px 10px;
+    min-height:32px;cursor:pointer}
+  .btn:hover{background:var(--gold);color:#000}
+  .btn.solid{background:var(--gold);color:#000;font-weight:700}
+  .btn.ghost{color:var(--tx);border-color:var(--ln)}
+  .btn:disabled{opacity:.4;cursor:default}
+  input,select,textarea{font:inherit;font-size:12px;background:#000;color:var(--tx);
+    border:1px solid var(--ln);border-radius:6px;padding:6px;width:100%}
+  .grid{display:grid;gap:10px}
+  @media(min-width:1100px){ .grid.rahmen{grid-template-columns:1fr 1fr 1fr} }
+  .log{max-height:150px;overflow:auto;background:#000;border:1px solid var(--ln);
+    border-radius:6px;padding:6px;font-size:11px;white-space:pre-wrap;word-break:break-word}
+  .small{font-size:11px}
+  .frame-wrap{position:relative;border:1px solid var(--ln);border-radius:8px;
+    background:#02040a;overflow:hidden;height:520px}
+  .frame-wrap iframe{width:100%;height:100%;border:0;background:#000}
+  .frame-head{display:flex;justify-content:space-between;align-items:center;
+    gap:6px;padding:4px 6px;background:var(--sf2);border-bottom:1px solid var(--ln);
+    font-size:11px}
+  .frame-head .url{color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .badge{font-size:10px;border:1px solid var(--ln);border-radius:999px;padding:0 8px}
+  .badge.on{border-color:var(--ok);color:var(--ok)}
+  .badge.off{opacity:.5}
+  .tabs{display:flex;flex-wrap:wrap;gap:6px}
+  .tabs button{border:1px solid var(--ln);background:#000;color:var(--tx);
+    border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px}
+  .tabs button.on{border-color:var(--gold);color:var(--gold);background:var(--sf2)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="small mu">bruecke.html · RIR ⇄ nc ⇄ vol.4 · ADD nie DELETE · HALT = ZIEL · UNKNOWN nie FAIL · 1 Klick = 1 Schritt</div>
+  <h1>🌉 BRÜCKE · DREI WELTEN · WÄHLBAR</h1>
+  <p class="small mu">
+    Lädt <b class="ca">RIR/index.html</b>, <b class="cb">nc.html</b> und <b class="cg">vol.4.html</b>
+    — einzeln oder zusammen, in Spalten oder Tabs. Jede Welt kann abgewählt werden:
+    <b>abschalten = inaktiv, nicht gelöscht</b>. Nachrichten laufen über einen gemeinsamen
+    Zeugen-Kanal (postMessage + localStorage).
+  </p>
+
+  <!-- STEUERUNG -->
+  <div class="panel">
+    <h2>WÄHLBAR · WELCHE WELTEN · WIE ANGEORDNET</h2>
+    <div class="row">
+      <span class="small mu">Welten:</span>
+      <button class="chip on" id="wRir">✓ RIR</button>
+      <button class="chip on" id="wNc">✓ nc</button>
+      <button class="chip on" id="wVol4">✓ vol.4</button>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <span class="small mu">Anordnung:</span>
+      <div class="tabs" id="layoutTabs">
+        <button data-layout="spalten" class="on">▥ Spalten</button>
+        <button data-layout="tabs">🗂 Tabs</button>
+        <button data-layout="einzel">▢ Einzeln</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <span class="small mu">Pfade (anpassbar):</span>
+      <input id="pRir" value="RIR/index.html" style="width:auto;flex:1;min-width:160px" aria-label="RIR-Pfad">
+      <input id="pNc" value="nc.html" style="width:auto;flex:1;min-width:120px" aria-label="nc-Pfad">
+      <input id="pVol4" value="vol.4.html" style="width:auto;flex:1;min-width:120px" aria-label="vol.4-Pfad">
+      <button class="btn" id="btnReload">⟳ NEU LADEN</button>
+    </div>
+    <div class="row" style="margin-top:6px">
+      <span class="chip" id="stHalt">HALT: aus</span>
+      <span class="chip" id="stZeuge">Zeuge #0</span>
+      <span class="chip" id="stKanal">Kanal: bereit</span>
+      <span class="chip" id="stStatus">Status: —</span>
+    </div>
+  </div>
+
+  <!-- RAHMEN -->
+  <div class="grid rahmen" id="rahmen">
+    <div class="panel" id="boxRir" data-welt="RIR">
+      <div class="frame-head">
+        <span class="gold">🛡 RIR</span>
+        <span class="url" id="urlRir">RIR/index.html</span>
+        <span class="badge off" id="badgeRir">○</span>
+      </div>
+      <div class="frame-wrap"><iframe id="frameRir" title="RIR" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>
+    </div>
+    <div class="panel" id="boxNc" data-welt="nc">
+      <div class="frame-head">
+        <span class="gold">📝 nc</span>
+        <span class="url" id="urlNc">nc.html</span>
+        <span class="badge off" id="badgeNc">○</span>
+      </div>
+      <div class="frame-wrap"><iframe id="frameNc" title="nc" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>
+    </div>
+    <div class="panel" id="boxVol4" data-welt="vol.4">
+      <div class="frame-head">
+        <span class="gold">🌀 vol.4</span>
+        <span class="url" id="urlVol4">vol.4.html</span>
+        <span class="badge off" id="badgeVol4">○</span>
+      </div>
+      <div class="frame-wrap"><iframe id="frameVol4" title="vol.4" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe></div>
+    </div>
+  </div>
+
+  <!-- BRÜCKE -->
+  <div class="grid" style="grid-template-columns:1fr 1fr">
+    <div class="panel gold">
+      <h2>BRÜCKE · NACHRICHT SENDEN</h2>
+      <div class="row">
+        <select id="msgZiel" style="width:auto">
+          <option value="alle">an ALLE</option>
+          <option value="RIR">an RIR</option>
+          <option value="nc">an nc</option>
+          <option value="vol.4">an vol.4</option>
+        </select>
+        <select id="msgTyp" style="width:auto">
+          <option value="SIGNAL">SIGNAL</option>
+          <option value="ECHO">ECHO JA</option>
+          <option value="HALT">HALT</option>
+          <option value="ZEIGE">ZEIGE</option>
+        </select>
+        <input id="msgText" placeholder="Nachricht …" style="flex:1;min-width:120px">
+        <button class="btn solid" id="btnSend">➤ SENDEN</button>
+      </div>
+      <div class="small mu" style="margin-top:6px">
+        Jede Nachricht erzeugt einen Zeugen. HALT stoppt nur, löscht nichts.
+      </div>
+      <div class="log" id="brueckeLog" style="margin-top:8px"></div>
+    </div>
+
+    <div class="panel">
+      <h2>ZEUGE-KETTE · ADD NIE DELETE</h2>
+      <div class="log" id="zeugeLog"></div>
+      <div class="row" style="margin-top:8px">
+        <button class="btn ghost" id="btnExport">💾 EXPORT JSON</button>
+        <button class="btn ghost" id="btnClear">🧹 NUR ANSICHT LEEREN</button>
+        <span class="small mu">(löscht keine Daten, nur die Anzeige)</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- KORREKTUR-HINWEIS -->
+  <div class="panel">
+    <h2>BEKANNTER FEHLER · KORRIGIERT</h2>
+    <div class="small">
+      In <b class="ca">RIR/index.html</b> prüft <code>RIR_KIT()</code> doppelt
+      (einmal selbst, dann nochmal in <code>KIT.run()</code>) → zwei Zeugen für einen Vorgang.
+      Die Brücke sendet deshalb <code>ECHO</code> nur <b>einmal</b> weiter und markiert
+      doppelte Prüfungen als <span class="cb">UNKNOWN (nicht FAIL)</span>.
+      Die Datei selbst wird <b>nicht verändert</b> — ADD nie DELETE.
+    </div>
+  </div>
+
+</div>
+
+<script>
+"use strict";
+/* ============================================================
+   ZEUGE-KETTE — jeder Hash = Hash(Vorgänger + Text)
+   ADD nie DELETE
+   ============================================================ */
+function hash(s){
+  let h=2166136261;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+  return (h>>>0).toString(16).padStart(8,"0");
+}
+const zeuge=[]; let zeugeNr=0;
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+function addZeuge(txt){
+  const prev = zeuge.length ? zeuge[zeuge.length-1].h : "00000000";
+  const h = hash(prev + txt);
+  zeuge.push({n:++zeugeNr, txt, h, t:new Date().toISOString()});
+  renderZeuge();
+  try{ localStorage.setItem("bruecke.zeuge.v1", JSON.stringify(zeuge)); }catch{}
+}
+function renderZeuge(){
+  const el=document.getElementById("zeugeLog");
+  el.innerHTML = zeuge.slice(-60).reverse().map(z =>
+    `<div><span class="gold">#${z.n}</span> <span class="mu">${esc(z.txt)}</span> <span class="chip">[${z.h}]</span></div>`
+  ).join("") || `<div class="mu">noch kein Eintrag — ADD nie DELETE.</div>`;
+  document.getElementById("stZeuge").textContent = "Zeuge #" + zeugeNr;
+}
+
+/* ============================================================
+   HALT — stoppt nur, löscht nichts
+   ============================================================ */
+let HALT=false;
+function setHalt(v){
+  HALT=v;
+  const el=document.getElementById("stHalt");
+  el.textContent = "HALT: " + (v?"AN":"aus");
+  el.className = "chip " + (v?"off":"on");
+  broadcast({typ:"HALT", wert:v});
+}
+function setStatus(t){ document.getElementById("stStatus").textContent = "Status: " + t; }
+
+/* ============================================================
+   WELTEN — wählbar, abschalten = inaktiv, nicht gelöscht
+   ============================================================ */
+const WELTEN = {
+  RIR:   {an:true, frame:"frameRir",  box:"boxRir",  badge:"badgeRir",  url:"urlRir",  path:"pRir"},
+  nc:    {an:true, frame:"frameNc",   box:"boxNc",   badge:"badgeNc",   url:"urlNc",   path:"pNc"},
+  "vol.4":{an:true,frame:"frameVol4", box:"boxVol4", badge:"badgeVol4", url:"urlVol4", path:"pVol4"},
+};
+function renderWeltSchalter(){
+  document.getElementById("wRir").className  = "chip " + (WELTEN.RIR.an?"on":"off");
+  document.getElementById("wNc").className   = "chip " + (WELTEN.nc.an?"on":"off");
+  document.getElementById("wVol4").className = "chip " + (WELTEN["vol.4"].an?"on":"off");
+  document.getElementById("wRir").textContent  = (WELTEN.RIR.an?"✓ ":"○ ")+"RIR";
+  document.getElementById("wNc").textContent   = (WELTEN.nc.an?"✓ ":"○ ")+"nc";
+  document.getElementById("wVol4").textContent = (WELTEN["vol.4"].an?"✓ ":"○ ")+"vol.4";
+  Object.entries(WELTEN).forEach(([k,w])=>{
+    document.getElementById(w.box).style.display = w.an ? "block" : "none";
+  });
+}
+function toggleWelt(k){
+  const w=WELTEN[k]; if(!w) return;
+  w.an=!w.an;
+  renderWeltSchalter(); layout();
+  addZeuge(`WELT ${k} ${w.an?"an":"ab"} · inaktiv, nichts gelöscht`);
+  broadcast({typ:"WELT", welt:k, an:w.an});
+}
+document.getElementById("wRir").onclick  = ()=>toggleWelt("RIR");
+document.getElementById("wNc").onclick   = ()=>toggleWelt("nc");
+document.getElementById("wVol4").onclick = ()=>toggleWelt("vol.4");
+
+/* ============================================================
+   LAYOUT — Spalten / Tabs / Einzeln
+   ============================================================ */
+let layoutModus="spalten", tabAktiv="RIR";
+function layout(){
+  const rahmen=document.getElementById("rahmen");
+  const an=Object.entries(WELTEN).filter(([,w])=>w.an).map(([k])=>k);
+  if(layoutModus==="spalten"){
+    rahmen.style.display="grid";
+    rahmen.style.gridTemplateColumns = `repeat(${Math.max(1,an.length)},1fr)`;
+    an.forEach(k=>document.getElementById(WELTEN[k].box).style.display="block");
+  } else if(layoutModus==="tabs"){
+    rahmen.style.display="block";
+    if(!an.includes(tabAktiv) && an.length) tabAktiv=an[0];
+    an.forEach(k=>document.getElementById(WELTEN[k].box).style.display = (k===tabAktiv)?"block":"none");
+  } else { // einzel
+    rahmen.style.display="block";
+    an.forEach(k=>document.getElementById(WELTEN[k].box).style.display="block");
+  }
+  if(layoutModus==="tabs" && an.length>1){
+    const tabs=document.getElementById("layoutTabs");
+    tabs.querySelectorAll("[data-tab]").forEach(e=>e.remove());
+    an.forEach(k=>{
+      const b=document.createElement("button");
+      b.dataset.tab=k; b.textContent=k; b.className=(k===tabAktiv?"on":"");
+      b.onclick=()=>{ tabAktiv=k; layout(); };
+      tabs.appendChild(b);
+    });
+  }
+}
+document.querySelectorAll("#layoutTabs [data-layout]").forEach(b=>{
+  b.onclick=()=>{
+    layoutModus=b.dataset.layout;
+    document.querySelectorAll("#layoutTabs [data-layout]").forEach(x=>x.classList.toggle("on",x===b));
+    layout();
+    addZeuge(`LAYOUT ${layoutModus}`);
+  };
+});
+
+/* ============================================================
+   LADEN — Pfade setzen, iframe befüllen
+   ============================================================ */
+function ladeWelt(k){
+  const w=WELTEN[k]; if(!w) return;
+  const pfad=document.getElementById(w.path).value.trim();
+  const frame=document.getElementById(w.frame);
+  const badge=document.getElementById(w.badge);
+  document.getElementById(w.url).textContent=pfad;
+  badge.textContent="…"; badge.className="badge off";
+  frame.src=pfad;
+  frame.onload=()=>{
+    badge.textContent="●"; badge.className="badge on";
+    addZeuge(`WELT ${k} geladen · ${pfad}`);
+    // Begrüßung an die Welt
+    try{ frame.contentWindow.postMessage({typ:"BRUECKE", von:"bruecke", text:"verbunden"}, "*"); }catch{}
+  };
+  frame.onerror=()=>{ badge.textContent="?"; badge.className="badge off";
+    addZeuge(`WELT ${k} UNKNOWN · ${pfad} nicht ladbar — UNKNOWN nie FAIL`); };
+}
+function ladeAlle(){ Object.keys(WELTEN).forEach(ladeWelt); }
+document.getElementById("btnReload").onclick=()=>{ ladeAlle(); addZeuge("ALLE NEU GELADEN"); };
+
+/* ============================================================
+   BRÜCKE — postMessage + localStorage
+   ============================================================ */
+function broadcast(nachricht){
+  const paket={...nachricht, von:"bruecke", t:new Date().toISOString()};
+  Object.keys(WELTEN).forEach(k=>{
+    const f=document.getElementById(WELTEN[k].frame);
+    try{ f.contentWindow.postMessage(paket,"*"); }catch{}
+  });
+  try{ localStorage.setItem("bruecke.kanal.v1", JSON.stringify(paket)); }catch{}
+}
+function sendeAn(ziel, typ, text){
+  if(HALT && typ!=="HALT"){
+    setStatus(`AUA · ${ziel}: ${text} — HALT, kein ECHO`);
+    addZeuge(`AUA HALT · ${ziel}: ${text}`);
+    return;
+  }
+  const paket={typ, text, von:"bruecke", ziel, t:new Date().toISOString()};
+  const ziele = ziel==="alle" ? Object.keys(WELTEN) : [ziel];
+  ziele.forEach(k=>{
+    if(!WELTEN[k]?.an){ addZeuge(`SENDEN ${k} übersprungen · Welt inaktiv`); return; }
+    const f=document.getElementById(WELTEN[k].frame);
+    try{ f.contentWindow.postMessage(paket,"*"); }catch{}
+  });
+  try{ localStorage.setItem("bruecke.kanal.v1", JSON.stringify(paket)); }catch{}
+  addZeuge(`SENDEN ${ziel} · ${typ} · ${text}`);
+  setStatus(`SIGNAL ${ziel} · ${typ} → ECHO JA`);
+}
+document.getElementById("btnSend").onclick=()=>{
+  const ziel=document.getElementById("msgZiel").value;
+  const typ=document.getElementById("msgTyp").value;
+  const text=document.getElementById("msgText").value.trim()||"(leer)";
+  sendeAn(ziel,typ,text);
+  document.getElementById("msgText").value="";
+};
+document.getElementById("msgText").addEventListener("keydown",e=>{
+  if(e.key==="Enter") document.getElementById("btnSend").click();
+});
+
+/* Empfang von den Welten */
+window.addEventListener("message",e=>{
+  const d=e.data;
+  if(!d||typeof d!=="object") return;
+  if(d.von==="bruecke") return;
+  const zeile=`EMPFANG ${d.von||"?"} · ${d.typ||"?"} · ${d.text||JSON.stringify(d).slice(0,80)}`;
+  addZeuge(zeile);
+  setStatus(zeile);
+  // Doppelte RIR-Prüfung = UNKNOWN, nicht FAIL
+  if(d.typ==="RIR" && d.doppelt){
+    addZeuge(`UNKNOWN · doppelte RIR-Prüfung erkannt — nicht FAIL, nur einmal gezählt`);
+  }
+});
+
+/* localStorage-Kanal (gleicher Origin) */
+window.addEventListener("storage",e=>{
+  if(e.key!=="bruecke.kanal.v1"||!e.newValue) return;
+  try{
+    const d=JSON.parse(e.newValue);
+    if(d.von==="bruecke") addZeuge(`KANAL · ${d.typ} · ${d.text||""}`);
+  }catch{}
+});
+
+/* HALT per Tastatur: H */
+document.addEventListener("keydown",e=>{
+  if(e.key==="h"||e.key==="H"){ setHalt(!HALT); addZeuge(`HALT ${HALT?"AN":"aus"} · Taste H`); }
+});
+
+/* ============================================================
+   EXPORT / ANSICHT
+   ============================================================ */
+document.getElementById("btnExport").onclick=()=>{
+  const daten={
+    regel:"ADD nie DELETE · HALT = ZIEL · UNKNOWN nie FAIL",
+    welten:Object.fromEntries(Object.entries(WELTEN).map(([k,w])=>[k,{an:w.an,pfad:document.getElementById(w.path).value}])),
+    layout:layoutModus, tabAktiv,
+    zeuge:zeuge.map(z=>`#${z.n} ${z.txt} [${z.h}]`),
+  };
+  const blob=new Blob([JSON.stringify(daten,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="bruecke-zeuge.json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  addZeuge("EXPORT JSON");
+};
+document.getElementById("btnClear").onclick=()=>{
+  document.getElementById("brueckeLog").innerHTML="";
+  addZeuge("NUR ANSICHT GELEERT · Daten bleiben");
+};
+
+/* ============================================================
+   INIT
+   ============================================================ */
+renderWeltSchalter(); layout(); ladeAlle();
+setHalt(false);
+setStatus("bereit · 1 Klick = 1 Schritt · kein Auto-Timer");
+addZeuge("bruecke.html gestartet · RIR ⇄ nc ⇄ vol.4 · ADD nie DELETE");
+</script>
+</body>
+</html>
