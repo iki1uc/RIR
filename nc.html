@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>vol.4 · SUPERPRÄSENZ · Editor · Office · Dateimanager</title>
+<style>
+:root{
+  --bg:#04060c; --sf:#0a0f1e; --sf2:#0d1426; --ln:#1a2a50;
+  --tx:#e8edf5; --mu:#8fa0c0; --gold:#ffd700; --ok:#7cfc00;
+  --bad:#ff6b6b; --ca:#5cf0ff; --cb:#f0d080; --cg:#b388ff;
+}
+*{box-sizing:border-box}
+html,body{background:var(--bg);color:var(--tx);margin:0;
+  font:13px/1.55 ui-monospace,Consolas,Menlo,monospace}
+h1,h2{font-weight:400;margin:0}
+h1{font-size:clamp(16px,4.5vw,24px);letter-spacing:2px;color:var(--gold)}
+h2{font-size:13px;letter-spacing:1.5px;color:var(--gold);margin-bottom:6px}
+.wrap{max-width:1080px;margin:0 auto;padding:12px}
+.mu{color:var(--mu)}
+.gold{color:var(--gold)}
+.ok{color:var(--ok)}
+.bad{color:var(--bad)}
+.ca{color:var(--ca)}
+.cb{color:var(--cb)}
+.cg{color:var(--cg)}
+.panel{border:1px solid var(--ln);background:var(--sf);border-radius:10px;padding:10px;margin:8px 0}
+.panel.gold{border-color:var(--gold)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chip{display:inline-block;border:1px solid var(--ln);background:var(--sf2);
+  border-radius:999px;padding:1px 10px;font-size:11px;white-space:nowrap}
+.chip.on{border-color:var(--ok);color:var(--ok)}
+.chip.off{opacity:.45}
+.btn{font:inherit;font-size:12px;background:var(--sf2);color:var(--gold);
+  border:1px solid var(--gold);border-radius:6px;padding:6px 10px;
+  min-height:32px;cursor:pointer}
+.btn:hover{background:var(--gold);color:#000}
+.btn.solid{background:var(--gold);color:#000;font-weight:700}
+.btn.ghost{color:var(--tx);border-color:var(--ln)}
+.btn:disabled{opacity:.4;cursor:default}
+input,select,textarea{font:inherit;font-size:12px;background:#000;color:var(--tx);
+  border:1px solid var(--ln);border-radius:6px;padding:6px;width:100%}
+input[type=range]{accent-color:var(--ca);padding:0}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok)}
+.grid{display:grid;gap:10px}
+@media(min-width:820px){ .grid.main{grid-template-columns:1fr 1.2fr 1fr} }
+.log{max-height:170px;overflow:auto;background:#000;border:1px solid var(--ln);
+  border-radius:6px;padding:6px;font-size:11px;white-space:pre-wrap;word-break:break-word}
+.leiter{display:flex;flex-wrap:wrap;gap:6px}
+.stufe{border:1px solid var(--ln);border-radius:8px;padding:6px 10px;background:#000;
+  cursor:pointer;text-align:center;min-width:64px}
+.stufe.on{border-color:var(--gold);background:var(--sf2)}
+.stufe b{display:block;color:var(--gold)}
+.achse{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}
+.achse .zelle{border:1px solid var(--ln);border-radius:4px;text-align:center;
+  padding:4px 0;font-size:11px;cursor:pointer;background:var(--sf2)}
+.achse .zelle.y{border-color:var(--ca);color:var(--ca)}
+.achse .zelle.on{background:var(--gold);color:#000;font-weight:700}
+.tele{position:relative;height:120px;border:1px solid var(--ln);border-radius:8px;
+  background:#02040a;overflow:hidden}
+.tele .p{position:absolute;width:22px;height:22px;border-radius:50%;
+  background:var(--gold);color:#000;display:flex;align-items:center;
+  justify-content:center;font-size:10px;font-weight:700;transition:all .25s}
+.feld{display:grid;grid-template-columns:repeat(9,1fr);gap:2px;max-width:300px}
+.feld button{aspect-ratio:1;border:1px solid var(--ln);background:var(--sf2);
+  color:var(--mu);border-radius:3px;font-size:9px;cursor:pointer;padding:0}
+.feld button.home{border-color:var(--gold)}
+.feld button.here{background:var(--gold);color:#000;font-weight:700}
+.office{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.office button{text-align:left;border:1px solid var(--ln);background:#000;
+  border-radius:8px;padding:8px;cursor:pointer;color:var(--tx)}
+.office button.on{border-color:var(--ok)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{border:1px solid var(--ln);background:#000;color:var(--tx);
+  border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px}
+.tabs button.on{border-color:var(--gold);color:var(--gold);background:var(--sf2)}
+.small{font-size:11px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="small mu">iki1uc · vol.4 · auf vol.3 aufgebaut · nichts gelöscht, nur angefügt</div>
+  <h1>SUPERPRÄSENZ · EDITOR · OFFICE · DATEIMANAGER</h1>
+  <p class="small mu">
+    Ein Teleport-Modus, der nur springt, wenn die Bedingung erfüllt ist — sonst AUA, nichts gelöscht.
+    Die <b class="ca">6.y</b>-Achse kreist um y. Alles Zuschaltbare ist <b>abwählbar</b>:
+    abschalten heißt inaktiv, nicht gelöscht. 1 Klick = 1 Schritt · kein Auto-Timer ·
+    ADD nie DELETE · UNKNOWN nie FAIL · HALT = ZIEL.
+  </p>
+
+  <!-- SCHALTERLEISTE: abwählbares Mehr -->
+  <div class="panel">
+    <h2>ABWÄHLBARES MEHR · an/aus</h2>
+    <div class="row" id="schalter"></div>
+    <div class="row" style="margin-top:6px">
+      <span class="chip" id="stStatus">Status: —</span>
+      <span class="chip" id="stHalt">HALT: aus</span>
+      <span class="chip" id="stZeuge">Zeuge #0</span>
+    </div>
+  </div>
+
+  <div class="grid main">
+
+    <!-- LINKS: DATEIMANAGER -->
+    <div>
+      <div class="panel">
+        <h2>DATEIMANAGER · q.y.c</h2>
+        <div class="tabs" id="dmQuellen"></div>
+        <input id="dmSuche" placeholder="suchen …" style="margin-top:8px">
+        <div class="log" id="dmListe" style="margin-top:8px;max-height:260px"></div>
+        <div class="small mu" id="dmInfo" style="margin-top:6px">
+          Wurzel q.y.c · Name, keine Datei · Inhalt nicht gesehen = UNKNOWN.
+        </div>
+      </div>
+    </div>
+
+    <!-- MITTE: EDITOR + OFFICE -->
+    <div>
+      <div class="panel">
+        <h2>EDITOR · KOPIE · ORIGINAL BLEIBT ZEUGE</h2>
+        <div class="small mu" id="edOriginal">Original Zeuge: —</div>
+        <label class="small" style="display:block;margin-top:6px">Kopie · neuer Name
+          <input id="edName" placeholder="neuer Name (live editierbar)">
+        </label>
+        <div class="row" style="margin-top:6px">
+          <select id="edMedium" style="width:auto">
+            <option value="BILD">codec · BILD</option>
+            <option value="FILM">codex · FILM</option>
+            <option value="BEWEGUNG">codeq · BEWEGUNG</option>
+          </select>
+          <span class="chip" id="edAnteil">Anteil 0 · cap 40</span>
+        </div>
+        <label class="small" style="display:block;margin-top:6px">Bedarf
+          <input type="range" id="edBedarf" min="0" max="100" value="80">
+        </label>
+        <textarea id="edText" rows="4" style="margin-top:8px"
+          placeholder="Text der Kopie …"></textarea>
+        <div class="row" style="margin-top:6px">
+          <button class="btn solid" id="edKopieren">⧉ KOPIEREN</button>
+          <button class="btn" id="edExport">💾 EXPORT · USB</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>OFFICE · 10 APPS · DOKUMENT = LINK</h2>
+        <div class="office" id="officeListe"></div>
+        <div class="small mu" style="margin-top:6px">
+          MIT License · kein Konto · wer den Link hat, hat das Dokument.
+        </div>
+      </div>
+    </div>
+
+    <!-- RECHTS: ÜBERNATÜRLICH -->
+    <div>
+      <div class="panel">
+        <h2>6.y · ACHSE UM y</h2>
+        <div class="small mu">y kreist · 6 Achsen: x y z q d f · 7. = UNKNOWN</div>
+        <div class="achse" id="achse" style="margin-top:8px"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn" id="yDreh">⟳ y drehen</button>
+          <span class="chip" id="yWert">y = 0°</span>
+        </div>
+        <div class="small mu" style="margin-top:6px">
+          Was 6.y genau heißt: <b class="cb">UNKNOWN</b> — hier als Achse gebaut, nicht erfunden.
+        </div>
+      </div>
+
+      <div class="panel gold">
+        <h2>TELEPORT · SPRINGT NUR WENN BEDINGUNG</h2>
+        <div class="tele" id="teleFeld"></div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn solid" id="teleBtn">✦ TELEPORT</button>
+          <span class="chip" id="telePunkt">Punkt (0,0)</span>
+        </div>
+        <div class="small" style="margin-top:6px">Bedingung:</div>
+        <div class="row" id="teleBedingung"></div>
+        <div class="small mu" id="teleMeldung" style="margin-top:6px">
+          Wähle eine Bedingung. Springt nur, wenn sie erfüllt ist — sonst AUA.
+        </div>
+      </div>
+
+      <div class="panel">
+        <h2>SCHALK )( · WUNDER</h2>
+        <div class="row">
+          <button class="btn ghost" id="schalkSpiegel">🙃 Körper spiegeln )(</button>
+          <button class="btn ghost" id="schalkBlick">👁 Blick: Name ⇄ Wahrheit</button>
+          <button class="btn ghost" id="schalkUnknown">🚫 UNKNOWN löschen (versucht)</button>
+        </div>
+        <div class="small mu" id="schalkLog" style="margin-top:6px">
+          Jeder Streich bleibt in der Liste, auch wenn man ihn zurücknimmt.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LEITER + ZEUGE -->
+  <div class="panel">
+    <h2>SUPERPRÄSENZ-LEITER · 3 → 9 → 81 → 729</h2>
+    <div class="leiter" id="leiter"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" id="tickBtn">⏱ TICK · 1 Klick = 1 Schritt</button>
+      <span class="chip" id="tickWert">t = 0</span>
+      <span class="chip" id="tickGamma">gamma = 0.500</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>FALL · 9×9 · MITTE 41 · 1 TASTE = 1 SCHRITT</h2>
+    <div class="feld" id="feld" tabindex="0"
+      aria-label="Feld 9 mal 9, Tasten WASD"></div>
+    <div class="row" style="margin-top:8px">
+      <button class="btn" data-wasd="W">W ↑</button>
+      <button class="btn" data-wasd="A">A ←</button>
+      <button class="btn" data-wasd="S">S ↓</button>
+      <button class="btn" data-wasd="D">D →</button>
+      <span class="chip" id="feldInfo">Zelle 41 · (0,0)</span>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>ZEUGE-KETTE · ADD NIE DELETE</h2>
+    <div class="log" id="zeugeLog"></div>
+  </div>
+
+</div>
+
+<script>
+"use strict";
+/* ---------- Zeuge-Kette: jeder Hash = Hash(Vorgänger + Text) ---------- */
+function hash(s){
+  let h=2166136261;
+  for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); }
+  return (h>>>0).toString(16).padStart(8,"0");
+}
+const zeuge=[]; let zeugeNr=0;
+function addZeuge(txt){
+  const prev = zeuge.length ? zeuge[zeuge.length-1].h : "00000000";
+  const h = hash(prev + txt);
+  zeuge.push({n:++zeugeNr, txt, h});
+  renderZeuge();
+}
+function renderZeuge(){
+  const el=document.getElementById("zeugeLog");
+  el.innerHTML = zeuge.slice(-40).map(z =>
+    `<div><span class="gold">#${z.n}</span> <span class="mu">${esc(z.txt)}</span> <span class="chip">[${z.h}]</span></div>`
+  ).join("") || `<div class="mu">noch kein Eintrag — ADD nie DELETE.</div>`;
+  document.getElementById("stZeuge").textContent = "Zeuge #" + zeugeNr;
+}
+function esc(s){ return String(s).replace(/[&<>]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])); }
+
+/* ---------- HALT ---------- */
+let HALT=false;
+function setHalt(v){
+  HALT=v;
+  document.getElementById("stHalt").textContent = "HALT: " + (v?"AN":"aus");
+  document.getElementById("stHalt").className = "chip " + (v?"off":"on");
+}
+/* SIGNAL → ECHO JA → ZEUGE, oder AUA bei HALT */
+function signal(quelle, txt){
+  if(HALT){
+    setStatus(`AUA · ${quelle}: ${txt} — HALT, kein ECHO, nichts übernommen`);
+    return false;
+  }
+  setStatus(`SIGNAL ${quelle} · ${txt} → ECHO JA`);
+  addZeuge(`${quelle}: ${txt}`);
+  return true;
+}
+function setStatus(t){ document.getElementById("stStatus").textContent = t; }
+
+/* ---------- ABWÄHLBARES MEHR ---------- */
+const MEHR = [
+  {k:"office", name:"OFFICE", an:true},
+  {k:"teleport", name:"TELEPORT", an:true},
+  {k:"schalk", name:"SCHALK )(", an:true},
+  {k:"achse6y", name:"6.y-ACHSE", an:true},
+  {k:"leiter", name:"LEITER", an:true},
+  {k:"fall", name:"FALL", an:true},
+  {k:"zeuge", name:"ZEUGE-KETTE", an:true},
+];
+const mehrZustand = {};
+function renderSchalter(){
+  const el=document.getElementById("schalter");
+  el.innerHTML="";
+  MEHR.forEach(m=>{
+    const b=document.createElement("button");
+    b.className="chip "+(mehrZustand[m.k]?"on":"off");
+    b.textContent=(mehrZustand[m.k]?"✓ ":"○ ")+m.name;
+    b.title="abwählen = inaktiv, nicht gelöscht";
+    b.onclick=()=>{
+      mehrZustand[m.k]=!mehrZustand[m.k];
+      renderSchalter(); wendeMehrAn();
+      addZeuge(`MEHR ${m.name} ${mehrZustand[m.k]?"an":"ab"} · inaktiv, nichts gelöscht`);
+    };
+    el.appendChild(b);
+  });
+}
+function wendeMehrAn(){
+  document.querySelectorAll("#officeListe").forEach(e=>e.style.display=mehrZustand.office?"grid":"none");
+  document.querySelectorAll(".panel.gold").forEach(e=>e.style.display=mehrZustand.teleport?"block":"none");
+  document.getElementById("achse").style.display=mehrZustand.achse6y?"grid":"none";
+  document.getElementById("leiter").style.display=mehrZustand.leiter?"flex":"none";
+  document.getElementById("feld").style.display=mehrZustand.fall?"grid":"none";
+  document.getElementById("zeugeLog").style.display=mehrZustand.zeuge?"block":"none";
+  document.querySelectorAll("#schalkSpiegel,#schalkBlick,#schalkUnknown")
+    .forEach(b=>b.style.display=mehrZustand.schalk?"inline-block":"none");
+}
+
+/* ---------- DATEIMANAGER ---------- */
+const QUELLEN = {
+  "q.y.c":[
+    ["index.html","Dokument = Link · MIT"],["docs","Ordner · Passwort 5×5 ≈145 Bit"],
+    ["public","Ordner · Share-Karte /c/<id>"],["src","Ordner · Quelltext"],
+    ["t","Bedeutung UNKNOWN"],["T","Bedeutung UNKNOWN"],
+    ["LICENSE","MIT License"],["README.md","Lies-mich"],
+  ],
+  "REGAL":[
+    ["81","Ordner · App.tsx 16.631 · SEQUENCE 999·99·9·99·999"],
+    ["9","Ordner · App.tsx 20.595 · EINHEIT 1 · 27=3³"],
+    ["3","Ordner · .clippy · App · index"],
+    ["index.html","lügt zweimal, verschieden · FEHLER = TOR"],
+    ["vol.3.html","Vorgänger · bricht mitten im Tag ab"],
+  ],
+  "API.c.t.r.l":[
+    ["t","gesehen · Bedeutung UNKNOWN"],["T","gesehen · Bedeutung UNKNOWN"],
+    ["iki1uc","zweimal gepastet = Zeuge, kein 2. Bezug"],
+    ["Modem-Core-Run.html","Rename → index.html nur Commit-Text · UNKNOWN"],
+  ],
+};
+let dmQuelle="q.y.c";
+function renderDmQuellen(){
+  const el=document.getElementById("dmQuellen"); el.innerHTML="";
+  Object.keys(QUELLEN).forEach(q=>{
+    const b=document.createElement("button");
+    b.className = dmQuelle===q?"on":""; b.textContent=q;
+    b.onclick=()=>{ dmQuelle=q; renderDmQuellen(); renderDmListe(); };
+    el.appendChild(b);
+  });
+}
+function renderDmListe(){
+  const suche=document.getElementById("dmSuche").value.trim().toLowerCase();
+  const el=document.getElementById("dmListe"); el.innerHTML="";
+  const dateien=QUELLEN[dmQuelle].filter(([n,note])=>
+    !suche || (n+" "+note).toLowerCase().includes(suche));
+  if(!dateien.length){ el.innerHTML=`<div class="mu">nichts gefunden — UNKNOWN, nicht FAIL.</div>`; return; }
+  dateien.forEach(([n,note])=>{
+    const b=document.createElement("button");
+    b.className="btn ghost"; b.style.display="block"; b.style.width="100%";
+    b.style.textAlign="left"; b.style.margin="2px 0";
+    b.innerHTML=`📄 ${esc(n)} <span class="mu small">= ${esc(note)}</span>`;
+    b.onclick=()=>ladeDatei(n,note);
+    el.appendChild(b);
+  });
+}
+let aktuelleDatei=null;
+function ladeDatei(n,note){
+  if(!signal("DATEIMANAGER", `lade ${dmQuelle}/${n}`)) return;
+  aktuelleDatei={key:`${dmQuelle}/${n}`, note};
+  document.getElementById("edOriginal").textContent =
+    `Original Zeuge: ${dmQuelle}/${n} · ${note} · Inhalt UNKNOWN bleibt UNKNOWN`;
+  document.getElementById("edName").value = n.replace(/\.[^.]+$/,"") + " · kopie";
+  document.getElementById("dmInfo").textContent =
+    `geladen: ${dmQuelle}/${n} · ${note}`;
+}
+
+/* ---------- EDITOR ---------- */
+function anteil(bedarf){ return Math.min(Math.floor(bedarf/2), 40); }
+function renderAnteil(){
+  const b=+document.getElementById("edBedarf").value;
+  document.getElementById("edAnteil").textContent = `Anteil ${anteil(b)} · cap 40`;
+}
+document.getElementById("edBedarf").oninput=renderAnteil;
+
+document.getElementById("edKopieren").onclick=()=>{
+  if(!aktuelleDatei){ setStatus("erst eine Datei im Dateimanager laden"); return; }
+  const name=document.getElementById("edName").value.trim();
+  const med=document.getElementById("edMedium").value;
+  if(!signal("EDITOR", `Kopie ${aktuelleDatei.key} → „${name||"UNKNOWN"}“ · ${med}`)) return;
+  addZeuge(`EDITOR: Original bleibt Zeuge (${aktuelleDatei.key}) · ADD nie DELETE`);
+  document.getElementById("dmInfo").textContent =
+    `Kopie erstellt: „${name||"UNKNOWN"}“ · ${med} · Anteil ${anteil(+document.getElementById("edBedarf").value)}`;
+};
+document.getElementById("edExport").onclick=()=>{
+  if(!signal("EDITOR","EXPORT JSON · USB (Browser schreibt nicht direkt auf USB)")) return;
+  const daten={
+    regel:"Original bleibt Zeuge, ADD nie DELETE",
+    medium:{codec:"BILD",codex:"FILM",codeq:"BEWEGUNG"},
+    anteil:"Bedarf/2, cap HOME 40",
+    original:aktuelleDatei?aktuelleDatei.key:"UNKNOWN",
+    kopie:document.getElementById("edName").value.trim()||"UNKNOWN",
+    medium_gewaehlt:document.getElementById("edMedium").value,
+    text:document.getElementById("edText").value,
+    zeuge:zeuge.map(z=>`#${z.n} ${z.txt} [${z.h}]`),
+  };
+  const blob=new Blob([JSON.stringify(daten,null,2)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob); a.download="vol4-live-edit.json"; a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+};
+
+/* ---------- OFFICE ---------- */
+const OFFICE=[
+  ["Word Processor","BEWEGUNG"],["Outliner","FILM"],["Presentation Builder","BILD"],
+  ["Spreadsheet","BEWEGUNG"],["Calculator","BEWEGUNG"],["Drawing Tool","BILD"],
+  ["Diagram Maker","BILD"],["Animator","FILM"],["Calendar","FILM"],["Trip Planner","FILM"],
+];
+const medFarbe={BILD:"var(--ca)",FILM:"var(--gold)",BEWEGUNG:"var(--cg)"};
+function renderOffice(){
+  const el=document.getElementById("officeListe"); el.innerHTML="";
+  OFFICE.forEach(([n,m])=>{
+    const b=document.createElement("button");
+    b.innerHTML=`<span class="gold">${esc(n)}</span> <span class="chip" style="border-color:${medFarbe[m]};color:${medFarbe[m]}">${m}</span>`;
+    b.onclick=()=>{ if(signal("OFFICE",`App ${n} = ${m}`)) addZeuge(`OFFICE: ${n} → ${m} · Dokument = Link`); };
+    el.appendChild(b);
+  });
+}
+
+/* ---------- 6.y ACHSE ---------- */
+const ACHSEN=[["x",0],["y",1],["z",2],["q",3],["d",4],["f",5]];
+let yWinkel=0, yAktiv=1;
+function renderAchse(){
+  const el=document.getElementById("achse"); el.innerHTML="";
+  ACHSEN.forEach(([n,i])=>{
+    const d=document.createElement("div");
+    d.className="zelle"+(n==="y"?" y":"")+(yAktiv===i?" on":"");
+    d.textContent=n.toUpperCase()+" · 27";
+    d.title = n==="y" ? "6.y · kreist um y" : "Achse "+n;
+    d.onclick=()=>{
+      if(n==="y"){ yWinkel=(yWinkel+60)%360; document.getElementById("yWert").textContent=`y = ${yWinkel}°`; }
+      yAktiv=i; renderAchse();
+      signal("6.y", `Achse ${n} gewählt · y=${yWinkel}°`);
+    };
+    el.appendChild(d);
+  });
+}
+document.getElementById("yDreh").onclick=()=>{
+  yWinkel=(yWinkel+60)%360;
+  document.getElementById("yWert").textContent=`y = ${yWinkel}°`;
+  signal("6.y", `y gedreht → ${yWinkel}° · Achse kreist um y`);
+};
+
+/* ---------- TELEPORT ---------- */
+const PUNKTE=[[1,1],[7,1],[4,4],[1,7],[7,7]];
+let teleIdx=0, teleBedingung=null;
+const BEDINGUNGEN=[
+  ["ECHO JA", ()=>!HALT],
+  ["ZELLE 41", ()=>feldZelle()===41],
+  ["27/27", ()=>yWinkel%360===0],
+  ["ANTEIL ≥ 40", ()=>anteil(+document.getElementById("edBedarf").value)>=40],
+];
+function renderTeleFeld(){
+  const el=document.getElementById("teleFeld"); el.innerHTML="";
+  PUNKTE.forEach(([x,y],i)=>{
+    const p=document.createElement("div");
+    p.className="p"; p.textContent=i+1;
+    p.style.left=`calc(${x/8*100}% - ${x/8*22}px)`;
+    p.style.top=`calc(${y/8*100}% - ${y/8*22}px)`;
+    if(i===teleIdx){ p.style.background="var(--ok)"; p.style.color="#000"; }
+    el.appendChild(p);
+  });
+  document.getElementById("telePunkt").textContent=`Punkt ${teleIdx+1} (${PUNKTE[teleIdx].join(",")})`;
+}
+function renderTeleBedingung(){
+  const el=document.getElementById("teleBedingung"); el.innerHTML="";
+  BEDINGUNGEN.forEach(([n])=>{
+    const b=document.createElement("button");
+    b.className="chip "+(teleBedingung===n?"on":"off");
+    b.textContent=n;
+    b.onclick=()=>{ teleBedingung=n; renderTeleBedingung();
+      document.getElementById("teleMeldung").textContent=`Bedingung gewählt: ${n}`; };
+    el.appendChild(b);
+  });
+}
+document.getElementById("teleBtn").onclick=()=>{
+  const msg=document.getElementById("teleMeldung");
+  if(!teleBedingung){ msg.textContent="keine Bedingung gewählt — UNKNOWN, nicht FAIL."; return; }
+  const f=BEDINGUNGEN.find(b=>b[0]===teleBedingung)[1];
+  if(!f()){ msg.textContent=`AUA · Bedingung „${teleBedingung}“ nicht erfüllt — kein Sprung, nichts gelöscht.`; return; }
+  if(!signal("TELEPORT",`springe Punkt ${teleIdx+1} → ${teleIdx+2>PUNKTE.length?1:teleIdx+2} · Bedingung ${teleBedingung}`)) return;
+  teleIdx=(teleIdx+1)%PUNKTE.length; renderTeleFeld();
+  msg.textContent=`✓ TELEPORT · Punkt ${teleIdx+1} · Bedingung „${teleBedingung}“ erfüllt.`;
+};
+
+/* ---------- SCHALK ---------- */
+let gespiegelt=false, blick="NAME", unknownVersuche=0;
+document.getElementById("schalkSpiegel").onclick=()=>{
+  gespiegelt=!gespiegelt;
+  signal("SCHALK", `Körper ${gespiegelt?"gespiegelt )(":"normal"}`);
+};
+document.getElementById("schalkBlick").onclick=()=>{
+  blick = blick==="NAME"?"WAHRHEIT":"NAME";
+  signal("SCHALK", `Blick: ${blick}`);
+  document.getElementById("schalkLog").textContent =
+    blick==="WAHRHEIT"
+      ? "wirklich: index.html lügt zweimal, verschieden — FEHLER = TOR."
+      : "Name sagt: index.html — klingt nach HTML-Seite.";
+};
+document.getElementById("schalkUnknown").onclick=()=>{
+  unknownVersuche++;
+  signal("SCHALK", `UNKNOWN löschen versucht (×${unknownVersuche}) — verweigert, UNKNOWN bleibt UNKNOWN`);
+};
+
+/* ---------- LEITER + TICK ---------- */
+const STUFEN=[3,9,81,729];
+let tick=0, stufeIdx=3;
+function renderLeiter(){
+  const el=document.getElementById("leiter"); el.innerHTML="";
+  STUFEN.forEach((s,i)=>{
+    const d=document.createElement("div");
+    d.className="stufe"+(i===stufeIdx?" on":"");
+    d.innerHTML=`<b>${s}</b><span class="small mu">${s===3?"√9":s===9?"3²":s===81?"9²":"3⁶"}</span>`;
+    d.onclick=()=>{ stufeIdx=i; renderLeiter(); signal("LEITER",`Stufe ${s}`); };
+    el.appendChild(d);
+  });
+}
+document.getElementById("tickBtn").onclick=()=>{
+  tick++;
+  const gamma=Math.sin(tick*0.12)*0.5+0.5;
+  document.getElementById("tickWert").textContent=`t = ${tick}`;
+  document.getElementById("tickGamma").textContent=`gamma = ${gamma.toFixed(3)}`;
+  signal("TICK",`t=${tick} · gamma=${gamma.toFixed(3)} · Layer ${tick%9} · Pos ${tick%81}`);
+};
+
+/* ---------- FALL ---------- */
+let fx=0, fy=0;
+function feldZelle(){ return 41 + fx - 9*fy; }
+function renderFeld(){
+  const el=document.getElementById("feld"); el.innerHTML="";
+  for(let y=4;y>=-4;y--) for(let x=-4;x<=4;x++){
+    const z=41+x-9*y;
+    const b=document.createElement("button");
+    b.textContent=z;
+    if(x===0&&y===0) b.className="home";
+    if(x===fx&&y===fy){ b.className="here"; }
+    b.onclick=()=>{ document.getElementById("feldInfo").textContent=`Zelle ${z} · (${x},${y})`; };
+    el.appendChild(b);
+  }
+  document.getElementById("feldInfo").textContent=`Zelle ${feldZelle()} · (${fx},${fy})`;
+}
+function schritt(k){
+  const d={W:[0,1],S:[0,-1],A:[-1,0],D:[1,0]}[k];
+  const nx=Math.max(-4,Math.min(4,fx+d[0]));
+  const ny=Math.max(-4,Math.min(4,fy+d[1]));
+  if(nx===fx&&ny===fy){ setStatus(`■ ${k} · Rand · kein Schritt — Zelle ${feldZelle()} bleibt ZEUGE`); return; }
+  const herkunft=feldZelle();
+  if(!signal("FALL",`${k} · Herkunft ${herkunft} bleibt ZEUGE · → (${nx},${ny})`)) return;
+  fx=nx; fy=ny; renderFeld();
+}
+document.querySelectorAll("[data-wasd]").forEach(b=>b.onclick=()=>schritt(b.dataset.wasd));
+document.getElementById("feld").addEventListener("keydown",e=>{
+  const k=e.key.toUpperCase();
+  if("WASD".includes(k)){ e.preventDefault(); schritt(k); }
+});
+
+/* ---------- INIT ---------- */
+MEHR.forEach(m=>mehrZustand[m.k]=m.an);
+renderSchalter(); wendeMehrAn();
+renderDmQuellen(); renderDmListe();
+renderAnteil(); renderOffice(); renderAchse();
+renderTeleFeld(); renderTeleBedingung();
+renderLeiter(); renderFeld(); renderZeuge();
+setHalt(false);
+setStatus("bereit · 1 Klick = 1 Schritt · kein Auto-Timer");
+addZeuge("vol.4 gestartet · auf vol.3 aufgebaut · ADD nie DELETE");
+</script>
+</body>
+</html>
